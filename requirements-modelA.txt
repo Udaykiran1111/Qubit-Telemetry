@@ -1,0 +1,6 @@
+# Extra packages for Model A (XGBoost, trained Dec 2025 - Jan 2026) and the XGBoost comparison notebook.
+# Not needed for the daily pipeline, the walk-forward script or the hardware analysis.
+-r requirements.txt
+xgboost            # version used originally: not recorded. Record yours with `pip freeze`.
+matplotlib         # only for the archived notebooks that draw figures
+jupyter

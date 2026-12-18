@@ -28,5 +28,43 @@ Status: **file** = read from a saved result file; **reproduced** = recomputed fr
 | Pilot 2 outcome | Sweet-spot ranked 3rd, 1st, 5th of 11 (Fez, Kingston, Marrakesh) | same file | audit |
 | Predicted viability vs measured fidelity (33 circuits) | within-backend Spearman rho = +0.39, p = 0.025 (exploratory) | same file + Sep 6 predictions | audit |
 
-Not claimed: that any model beats random selection with statistical confidence, or that any
-training window is optimal. See `KNOWN_ISSUES.md`.
+## Walk-forward comparison with simple baselines (re-runnable)
+
+Script: `analysis/scripts/10_rolling_prospective_baselines.py`. Data: `data/raw/railway_backups/backup_calibration_history_20260811_1706.csv`
+(13,980 rows, 30 dates, 13 Jul - 11 Aug 2026). 14 test days (29 Jul - 11 Aug). Unit = test day; block bootstrap (block 3, 2,000 draws).
+Outputs: `results/reproduction/rolling_summary.txt`, `rolling_summary.csv`, `rolling_per_date_auc.csv`. Status: **reproduced** (re-run gives byte-identical files).
+
+| Result (mean AUC over 14 days) | Seen chips | Held-out chip |
+|---|---|---|
+| Random forest, 14-day window | 0.9143 [0.8955, 0.9333] | 0.8756 |
+| Random forest, 7-day window | 0.9135 [0.8945, 0.9328] | 0.8725 |
+| History mean (share of past viable sessions) | 0.8990 [0.8893, 0.9063] | 0.8866 |
+| Recent-3 mean | 0.8834 | 0.8769 |
+| Logistic regression, 7-day window | 0.8706 | about 0.83 - 0.84 |
+| Persistence (previous session) | 0.8355 [0.7849, 0.8866] | 0.8338 |
+
+Random forest minus history mean (computed from `rolling_per_date_auc.csv`, same block bootstrap; not saved as a file): seen chips +0.0057 / +0.0079 / +0.0145 / +0.0153
+for windows 1 / 3 / 7 / 14 days; held-out chip -0.0138 / -0.0177 / -0.0142 / -0.0110. Status: **audit**.
+
+## Confirmatory hardware round (pre-registered, `docs/PREREGISTRATION.md`)
+
+Script: `analysis/scripts/20_hardware_analysis.py`. Outputs: `results/hardware_confirmatory/`. Status: **reproduced** (summary and unit table byte-identical on re-run).
+Pre-registered units: 27 and 29 Nov 2026 x 3 chips = 6 units (the 28 Nov round was not run, see PREREGISTRATION section 9).
+
+| Result | Value |
+|---|---|
+| H1: Model B chain minus median of 11 random chains, mean over 6 units | +0.0286, 95% interval +0.0145 to +0.0452, exact one-sided sign-flip p = 0.0156 (smallest possible for 6 units) |
+| Same, at date level (2 dates) | +0.0286, interval +0.0234 to +0.0339, p = 0.25 (smallest possible for 2 dates) |
+| H2: Model B minus chain chosen from today's errors | -0.0007, interval -0.0127 to +0.0117 (inside the -0.02 margin) |
+| Model B minus yesterday's-errors chain / history-viable chain / Model C | +0.0057 / -0.0031 / -0.0026 |
+| Sensitivity, adding the non-pre-registered 30 Nov round (9 units) | +0.0276, interval +0.0178 to +0.0394, p = 0.0020 |
+
+## Not claimed
+
+- That a trained model beats simple rules (history mean, yesterday's errors, today's errors). In the walk-forward test the gain over the history mean is small and
+  negative on a held-out chip; on hardware the Model B chain only matched the error-based and history-based chains.
+- That any training window is optimal.
+- Anything from the September window experiments beyond the saved result files (the raw data for 12 Aug - 7 Sep was lost, `DATA_GAPS.md`).
+- That the hardware result holds beyond 3 chips, 2 pre-registered dates and one 3-qubit GHZ circuit. The live feature history at hardware time was only 2-4 sessions.
+
+See `KNOWN_ISSUES.md`.

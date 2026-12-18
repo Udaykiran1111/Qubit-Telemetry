@@ -5,5 +5,5 @@
   "label_logic": "T1_us > T1_threshold AND T2_us > T2_threshold AND RE < RE_threshold",
   "applied_to": "current_session_means",
   "features_from": "prior_sessions_only (shift+expanding window)",
-  "leakage_status": "NONE \u2014 temporally separated"
+  "leakage_status": "Features use earlier sessions only (shift + expanding window, with an assertion in src/features.py). No leakage found by the author's checks; not a proof."
 }

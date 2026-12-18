@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "QubitTelemetry: calibration-history qubit selection on IBM Heron processors"
+type: software
+authors:
+  - family-names: "Kiran"
+    given-names: "Uday"
+    # TODO: add affiliation (college) and ORCID if you have one
+repository-code: "https://github.com/Udaykiran1111/ibm-quantum-calibration-ml"
+license: MIT
+# TODO after the v1 release is archived on Zenodo, add:  doi: "10.5281/zenodo.XXXXXXX"
+# TODO set version and date-released when the release is tagged.

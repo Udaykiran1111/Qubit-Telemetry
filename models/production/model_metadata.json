@@ -36,7 +36,7 @@
   },
   "lobo_mean_auc": 0.904,
   "lobo_min_auc": 0.8747,
-  "leakage_status": "NONE \u2014 verified by 3-test audit in Section 8",
+  "leakage_status": "No leakage found by the author's audit checks (time-ordered split, one row per chip/qubit/date, leave-one-backend-out). This is not a proof; see docs/KNOWN_ISSUES.md.",
   "random_state": 42,
   "requires_prior_snapshots": 1,
   "live_layer_note": "Day 1 of collection: no predictions (no history). Day 2+: predictions available using prior day as history."

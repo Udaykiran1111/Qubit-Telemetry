@@ -1,4 +1,9 @@
-numpy
-pandas
-scikit-learn==1.9.1
+# Versions below are the ones the paper's numbers were re-run with (Python 3.13).
+# The daily GitHub workflow uses Python 3.12; check the first workflow run after changing pins.
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1        # the saved .pkl models were written with this version
+# Needed by src/collect_daily.py and src/hardware_run.py (also imported by the offline test).
+# Not pinned: record the version you used with `pip freeze` when you run hardware.
 qiskit-ibm-runtime
+# Model A (XGBoost) and some archived notebooks also need: pip install -r requirements-modelA.txt
